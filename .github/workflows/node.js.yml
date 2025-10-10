@@ -1,9 +1,30 @@
-name: First_Workflow
-on: workflow_dispatch
-jobs:
- first-job:
-  runs-on: ubuntu-latest
-  steps:
-   - name: Print greeting
-     run: echo "Hello World"
+name: Run Tests                    # Workflow name (shows in GitHub UI)
+
+on:                               # When to run this workflow
+  push:                          # Run on every push
+    branches: [ main, develop ]   # But only on these branches
+  pull_request:                  # Also run on PRs
+    branches: [ main ]            # PRs targeting main branch
+
+jobs:                            # Define what jobs to run
+  test:                          # Job name
+    runs-on: ubuntu-latest       # Use Ubuntu Linux (free runner)
     
+    steps:                       # Steps to execute
+    - name: Checkout code        # Step 1: Get the code
+      uses: actions/checkout@v4   # Use pre-built action
+      
+    - name: Setup Node.js        # Step 2: Install Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '18'       # Specify Node.js version
+        cache: 'npm'            # Cache npm packages for speed
+        
+    - name: Install dependencies # Step 3: Install packages
+      run: npm ci                # Use 'ci' for faster, reliable installs
+      
+    - name: Run tests           # Step 4: Run the tests
+      run: npm test             # This runs your jest tests
+      
+    - name: Build project       # Step 5: Make sure it builds
+      run: npm run build
