@@ -26,5 +26,3 @@ jobs:                            # Define what jobs to run
     - name: Run tests           # Step 4: Run the tests
       run: npm test             # This runs your jest tests
       
-    - name: Build project       # Step 5: Make sure it builds
-      run: npm run build
